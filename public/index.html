@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Wichtel-Tool Start</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -12,11 +13,26 @@
     <h2>Neue Auslosung erstellen</h2>
     <form id="newRoomForm">
 
-        <label for="name">Name der Auslosung</label>
-        <input type="text" id="name" name="name" required>
+        <div>
+            <label for="roomName">Name der Auslosung</label>
+            <input type="text" id="roomName" name="roomName" required>
+        </div>
 
-        <label for="creatorName">Dein Name</label>
-        <input type="text" id="creatorName" name="creatorName" required>
+        <div>
+            <label for="creatorName">Dein Name</label>
+            <input type="text" id="creatorName" name="creatorName" required>
+        </div>
+
+        <div>
+            <label for="creatorPW">Ersteller Passwort festlegen</label>
+            <input type="text" id="creatorPW" name="creatorPW" required>
+
+        </div>
+
+        <div>
+            <p>Hinweis: Notiere dir dein Passwort und deinen Anmeldenamen. Nur damit kannst du später auf die Auslosung
+                zugreifen und Teilnehmer einladen. Du kannst das Passwort später nicht mehr ändern.</p>
+        </div>
 
         <button type="submit">Erstellen</button>
     </form>

@@ -1,0 +1,12 @@
+#newRoomForm{
+    display: flex;
+    flex-direction: column;
+    width: 500px;
+    gap: 25px;
+    div{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}
+

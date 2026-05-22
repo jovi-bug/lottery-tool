@@ -11,13 +11,13 @@ const appendEventListener = () => {
 
         evt.preventDefault();
 
-        const name = document.querySelector("#name").value;
-        console.log("name: ",name);
-
+        const roomName = document.querySelector("#roomName").value;
         const creatorName = document.querySelector("#creatorName").value;
-        console.log("creatorName: ",creatorName);
+        const creatorPW = document.querySelector("#creatorPW").value;
 
-        if (!name || !creatorName) return;
+        console.log(roomName, creatorName, creatorPW);
+
+        if (!roomName || !creatorName || !creatorPW) return;
 
         const response = await fetch('api/rooms/new',
             {
@@ -26,13 +26,18 @@ const appendEventListener = () => {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    name: name,
+                    roomName: roomName,
                     creatorName: creatorName,
+                    creatorPW: creatorPW,
                 })
             }
         )
-        const data = await response.json();
-        console.log(data);
+        if (response.ok) {
+            const data = await response.json();
+            const roomId = data.roomId;
+
+            window.location.replace(`/api/rooms/${roomId}`);
+        }
     })
 }
 
